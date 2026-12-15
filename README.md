@@ -170,6 +170,11 @@ soffice --headless --convert-to pdf data/exports/<file>.pptx
 - Prompt `03-compress.md`, `04-validate.md` là tài liệu thiết kế; kiểm định
   thực tế do mã (`schemas.py`, `services.check_plan`) đảm nhận.
 
+## Deploy lên máy chủ
+
+Xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md): Docker Compose (API + Web + Caddy HTTPS)
+trên một máy Ubuntu, cài bằng `bash cai-dat-server.sh <tên-miền>`.
+
 ## Lưu trữ bản đầu và điểm nối sản xuất
 
 MVP local dùng **SQLite + thư mục `data/`** (ảnh tải lên, file PPTX) để chạy
