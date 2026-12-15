@@ -1,0 +1,12 @@
+# Không đưa khóa, dữ liệu và thư mục cài đặt/build vào image
+.env
+.env.*
+!.env.example
+!.env.prod.example
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/.pytest_cache
+data
+.git
