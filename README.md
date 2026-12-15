@@ -1,5 +1,7 @@
 # Bài giảng cấp 1 từ trang sách — MVP
 
+[![CI](https://github.com/hoangluan1122/bai-giang-cap-1/actions/workflows/ci.yml/badge.svg)](https://github.com/hoangluan1122/bai-giang-cap-1/actions/workflows/ci.yml)
+
 Hệ thống riêng giúp giáo viên tiểu học chụp/tải 2–6 trang sách, duyệt dàn ý tiết
 35 phút (11–13 slide), trình chiếu slide đẹp và xuất PowerPoint sửa được kèm ghi
 chú giáo viên + đáp án. Chỉ cấp 1 ở MVP; có slide + bài giảng + nhạc nền;
@@ -145,6 +147,9 @@ không có khóa → demo, Gemini trả JSON hỏng rồi đúng, JSON hỏng m�
 tiếng Việt có ghi sổ token, lỗi khóa 403 không lộ khóa, quá tải 503 tự thử lại,
 dàn ý thiếu trường → chỉ yêu cầu AI sửa đúng slide đó, xuất PPTX mở lại được với
 đủ speaker notes, không khung chữ nào tràn ở cả 3 tông màu.
+
+Trên GitHub, mỗi lần đẩy lên `main` hoặc mở pull request, GitHub Actions tự chạy
+cả hai lệnh trên (`.github/workflows/ci.yml`, không cần khóa Gemini).
 
 **Soát bản PPTX bằng mắt** (tùy chọn, cần LibreOffice): chuyển file xuất ra PDF
 để xem chữ tiếng Việt, tràn chữ, vị trí ảnh trang sách:
