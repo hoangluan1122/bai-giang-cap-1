@@ -1,0 +1,44 @@
+# Cấu hình sẵn cho giai đoạn sản xuất. MVP local chạy không cần Docker
+# (SQLite + thư mục local). Khi lên Supabase/PostgreSQL + Redis/Celery,
+# các dịch vụ postgres/redis dưới đây là điểm nối.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bai_giang
+      POSTGRES_USER: bai_giang
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-doi-mat-khau-nay}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      CORS_ORIGINS: http://localhost:3000
+      # DATABASE_URL / REDIS_URL: nối khi chuyển từ SQLite sang PostgreSQL/Celery
+    ports:
+      - "8000:8000"
+    volumes:
+      - api-data:/repo/data
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+volumes:
+  postgres-data:
+  api-data:

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LessonPlan / SlideSpec — nguồn sự thật duy nhất cho web và PPTX",
+  "type": "object",
+  "required": [
+    "title",
+    "grade",
+    "subject",
+    "duration_min",
+    "slides"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "subject": {
+      "type": "string"
+    },
+    "book_series": {
+      "type": "string"
+    },
+    "duration_min": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 60
+    },
+    "is_demo": {
+      "type": "boolean"
+    },
+    "demo_note": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    },
+    "review_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Những điểm giáo viên cần kiểm tra lại trước khi dạy (chỗ đọc chưa chắc...)"
+    }
+  },
+  "$defs": {
+    "slide": {
+      "type": "object",
+      "required": [
+        "id",
+        "layout",
+        "title",
+        "minutes",
+        "purpose",
+        "slide_content",
+        "teacher_question",
+        "expected_answer",
+        "teacher_script",
+        "class_organization",
+        "support_weak",
+        "challenge_strong",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "cover",
+            "warmup",
+            "objectives",
+            "observe",
+            "explore",
+            "knowledge",
+            "practice",
+            "discussion",
+            "apply",
+            "quiz",
+            "summary",
+            "homework"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "slide_content": {
+          "type": "object",
+          "properties": {
+            "headline": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "bullets": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "description": "Số ý và độ dài còn bị giới hạn theo bố cục (LAYOUT_BULLET_BUDGET trong schemas.py)"
+            },
+            "question": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "maxItems": 4
+            },
+            "correct_options": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "teacher_question": {
+          "type": "string"
+        },
+        "expected_answer": {
+          "type": "string"
+        },
+        "teacher_script": {
+          "type": "string"
+        },
+        "class_organization": {
+          "type": "string"
+        },
+        "support_weak": {
+          "type": "string"
+        },
+        "challenge_strong": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "description": "“Trang N: …” cho ý lấy từ sách, “Mở rộng: …” cho ví dụ ngoài sách"
+          }
+        }
+      }
+    }
+  }
+}
